@@ -508,6 +508,10 @@ const PROJECTS = [
     desc:"16 services Docker orchestrés localement — LLM self-hosted, agents IA, mémoire long terme, vision, sandbox, fine-tuning, contrôle PC par gestes. Zéro cloud obligatoire.",
     detail:"Stack complète : Ollama (6 modèles dont deepseek-r1:14b, qwen2.5-coder, llava), LiteLLM proxy, Open WebUI, 5 agents CrewAI spécialisés (research/code/rag/devops/security), IA constitutionnelle, vote multi-modèles, mémoire Mem0+Qdrant, vision LLaVA+Moondream, sandbox Docker isolée, fine-tuning LoRA Unsloth, CLI assistant (9 outils), contrôle PC par gestes MediaPipe, code reviewer webhook GitHub, infrastructure auto-réparatrice, CI/CD GitHub Actions + scan Trivy quotidien, GitOps webhook, reverse proxy Traefik TLS, accès distant Tailscale. 27 tests pytest.",
     tags:["Docker","WSL2","LLM","CrewAI"], github:null, restricted:true },
+  { num:"04", status:"wip", title:"vazy",
+    desc:"Outil PowerShell qui monte une salle de TP virtualisée à la commande — une ligne, une VM prête en quelques secondes. Zéro dépendance : rien de plus que ce que Windows livre.",
+    detail:"Provisionnement de machines virtuelles par clones liés VMware : création, remise à zéro par instantané, VM éphémères, labos multi-machines décrits en JSON, réserve de VM chaudes, personnalisation de l'invité par guestinfo (nom d'hôte, adressage statique, clé SSH), écran distant VNC, rapport HTML, sortie JSON. Architecture en trois couches — interface, logique, pilote d'hyperviseur — dont le contrat est vérifié par analyse syntaxique : un second pilote VirtualBox prouve mécaniquement la portabilité. 246 tests Pester qui tournent sans hyperviseur grâce à un faux pilote, intégration continue GitHub Actions (tests, PSScriptAnalyzer, syntaxe, encodage). PowerShell 5.1, aucune dépendance externe.",
+    tags:["PowerShell","VMware","Automatisation","Tests"], github:"https://github.com/spp4tme/VAZY" },
 ];
 
 
@@ -1279,7 +1283,7 @@ function EditorialStats() {
 
   const LINES = [
     { n:"01", text:"1ère année de BTS SIO option SISR" },
-    { n:"02", text:"3 projets personnels en cours de développement" },
+    { n:"02", text:"4 projets personnels en cours de développement" },
     { n:"03", text:"Certification SecNumAcadémie — ANSSI" },
     { n:"04", text:"En alternance chez AMJ Groupe depuis novembre 2025" },
   ];
@@ -1349,7 +1353,7 @@ function About() {
         <p style={{ color:C.textMuted, marginBottom:16, fontSize:14.5, lineHeight:1.85 }}>
           En alternance chez AMJ Groupe depuis novembre 2025.
           J'apprends l'administration réseau et la sécurité des infrastructures en cours,
-          et je construis des projets perso à côté — un scanner réseau en Python, un gestionnaire de pare-feu en Bash, une stack IA self-hosted.
+          et je construis des projets perso à côté — un scanner réseau en Python, un gestionnaire de pare-feu en Bash, une stack IA self-hosted, un outil de provisionnement de VM en PowerShell.
         </p>
         <p style={{ color:C.textMuted, fontSize:14.5, lineHeight:1.85 }}>
           Pas encore expert, mais je travaille dessus tous les jours.
@@ -1621,7 +1625,7 @@ function Lab() {
     { label:"OS",       value:"Windows 11 Pro" },
   ];
 
-  const STACK = ["WSL2 (Ubuntu)", "Docker Desktop", "VMware", "GitHub Actions", "Traefik", "Git"];
+  const STACK = ["WSL2 (Ubuntu)", "Docker Desktop", "VMware", "vazy", "GitHub Actions", "Traefik", "Git"];
 
   const VMS = [
     { name:"NETMAP + Fire-UX", desc:"VM partagée — développement et tests du scanner réseau et du gestionnaire pare-feu", color:"255,165,40" },

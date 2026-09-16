@@ -451,7 +451,7 @@ const SKILL_DOMAINS = [
   },
   {
     id:"windows", label:"Windows & Active Directory", accent:"0,168,232",
-    items:["Windows Server 2019/2022","Active Directory","GPO","DHCP / DNS Windows","Remote Desktop","PowerShell","Gestion des utilisateurs","NTFS / partages","Hyper-V","VirtualBox","VMware"],
+    items:["Windows Server 2019/2022","Active Directory","GPO","DHCP / DNS Windows","Remote Desktop","PowerShell","Gestion des utilisateurs","NTFS / partages","Hyper-V","VirtualBox","VMware","Microsoft 365","Azure","Entra ID","Microsoft Defender","LAPS","Support utilisateur"],
   },
   {
     id:"dev", label:"Développement", accent:"40,200,120",
@@ -459,7 +459,7 @@ const SKILL_DOMAINS = [
   },
   {
     id:"infra", label:"Infrastructure & DevOps", accent:"75,142,255",
-    items:["Docker","Docker Compose","Traefik","CI/CD GitHub Actions","GitOps","WSL2","GPU Passthrough","Nginx","Reverse Proxy","Monitoring réseau"],
+    items:["Docker","Docker Compose","Traefik","CI/CD GitHub Actions","GitOps","WSL2","GPU Passthrough","Nginx","Reverse Proxy","Monitoring réseau","Grafana","Prometheus","Authentik SSO","Tailscale","n8n"],
   },
   {
     id:"offensive", label:"Sécurité offensive", accent:"220,70,70",
@@ -475,15 +475,19 @@ const PROJECTS = [
   { num:"01", status:"wip", title:"Fire-UX",
     desc:"Script Bash interactif pour administrer le pare-feu Linux via iptables depuis un terminal coloré et structuré — sans connaître la syntaxe iptables par cœur.",
     detail:"Interface CLI entièrement en Bash pur. Gestion des règles iptables (INPUT, OUTPUT, FORWARD), persistance des règles, mode interactif avec menus colorés. Compatible Linux, Bash 5+, licence MIT.",
-    tags:["Bash","iptables","Linux"], github:null },
+    tags:["Bash","iptables","Linux"], github:"https://github.com/spp4tme/fire-ux" },
   { num:"02", status:"wip", title:"NETMAP",
     desc:"Scanner réseau offensif en Python pur — zéro dépendance externe. Découverte ARP + mDNS, port scan TCP SYN, banner grabbing, fingerprinting OS, enrichissement CVE.",
     detail:"Scanner réseau écrit en Python 3.10+ sans aucune dépendance externe. Découverte d'hôtes via ARP + mDNS/Bonjour, mesure de latence ICMP, port scan TCP SYN, banner grabbing, fingerprinting OS, enrichissement CVE automatique, rapport WebGL 3D interactif. Licence MIT.",
-    tags:["Python","Réseau","Sécurité"], github:null },
+    tags:["Python","Réseau","Sécurité"], github:"https://github.com/spp4tme/NETMAP" },
   { num:"03", status:"wip", title:"Jarvis — Self-Hosted AI Stack",
-    desc:"Stack IA locale complète, souveraine et extensible — tournant sur Windows 11 + Docker Desktop (WSL2) avec GPU NVIDIA RTX 5070 Ti.",
-    detail:"Écosystème IA self-hosted regroupant : proxy LLM unifié, agents collaboratifs CrewAI, mémoire long terme, vision multimodale, sandbox d'exécution de code, fine-tuning LoRA, contrôle PC par gestes, assistant CLI type Claude Code, reverse proxy Traefik, CI/CD GitHub Actions, GitOps webhook — orchestré localement sans cloud obligatoire.",
-    tags:["Docker","WSL2","LLM","CrewAI"], github:null },
+    desc:"16 services Docker orchestrés localement — LLM self-hosted, agents IA, mémoire long terme, vision, sandbox, fine-tuning, contrôle PC par gestes. Zéro cloud obligatoire.",
+    detail:"Stack complète : Ollama (6 modèles dont deepseek-r1:14b, qwen2.5-coder, llava), LiteLLM proxy, Open WebUI, 5 agents CrewAI spécialisés (research/code/rag/devops/security), IA constitutionnelle, vote multi-modèles, mémoire Mem0+Qdrant, vision LLaVA+Moondream, sandbox Docker isolée, fine-tuning LoRA Unsloth, CLI assistant (9 outils), contrôle PC par gestes MediaPipe, code reviewer webhook GitHub, infrastructure auto-réparatrice, CI/CD GitHub Actions + scan Trivy quotidien, GitOps webhook, reverse proxy Traefik TLS, accès distant Tailscale. 27 tests pytest.",
+    tags:["Docker","WSL2","LLM","CrewAI"], github:null, restricted:true },
+  { num:"04", status:"wip", title:"vazy",
+    desc:"Outil PowerShell qui monte une salle de TP virtualisée à la commande — une ligne, une VM prête en quelques secondes. Zéro dépendance : rien de plus que ce que Windows livre.",
+    detail:"Provisionnement de machines virtuelles par clones liés VMware : création, remise à zéro par instantané, VM éphémères, labos multi-machines décrits en JSON, réserve de VM chaudes, personnalisation de l'invité par guestinfo (nom d'hôte, adressage statique, clé SSH), écran distant VNC, rapport HTML, sortie JSON. Architecture en trois couches — interface, logique, pilote d'hyperviseur — dont le contrat est vérifié par analyse syntaxique : un second pilote VirtualBox prouve mécaniquement la portabilité. 246 tests Pester qui tournent sans hyperviseur grâce à un faux pilote, intégration continue GitHub Actions (tests, PSScriptAnalyzer, syntaxe, encodage). PowerShell 5.1, aucune dépendance externe.",
+    tags:["PowerShell","VMware","Automatisation","Tests"], github:"https://github.com/spp4tme/VAZY" },
 ];
 
 
@@ -495,8 +499,9 @@ const NAV_MENU = [
   { id:"e5",       label:"Tableau E5",     icon:"◐", num:"04", subs:[] },
   { id:"certs",    label:"Certifications", icon:"◑", num:"05", subs:[] },
   { id:"projects", label:"Projets",        icon:"◇", num:"06", subs:[] },
-  { id:"veille",   label:"Veille",         icon:"?",  num:"07", subs:[] },
-  { id:"contact",  label:"Contact",        icon:"◻", num:"08", subs:[] },
+  { id:"lab",      label:"Lab",            icon:"◈", num:"07", subs:[] },
+  { id:"veille",   label:"Veille",         icon:"?",  num:"08", subs:[] },
+  { id:"contact",  label:"Contact",        icon:"◻", num:"09", subs:[] },
 ];
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -690,6 +695,26 @@ function ProjectModal({ project, onClose, C }) {
         <div style={{ display:"flex", flexWrap:"wrap", gap:7 }}>
           {project.tags.map((t,i) => <Tag key={t} accent={i===0}>{t}</Tag>)}
         </div>
+
+        {project.restricted && (
+          <div style={{ marginTop:18, padding:"14px 18px", borderRadius:T.radius.sm,
+            border:`1px solid ${C.warn}55`, background:`${C.warn}0a`,
+            display:"flex", alignItems:"flex-start", gap:12 }}>
+            <span style={{ fontSize:16, flexShrink:0, marginTop:1 }}>⚠</span>
+            <div>
+              <div style={{ fontFamily:T.font.mono, fontSize:9.5, color:C.warn,
+                letterSpacing:".14em", textTransform:"uppercase", marginBottom:8, fontWeight:700 }}>
+                Dépôt privé
+              </div>
+              <p style={{ fontFamily:T.font.mono, fontSize:11.5, color:C.textMuted, lineHeight:1.75 }}>
+                Pour des raisons de sécurité, de confidentialité, de propriété intellectuelle,
+                de stabilité de l'infrastructure, de protection des données traitées localement,
+                et parce que certains composants sont liés à un usage professionnel en entreprise,
+                ce dépôt n'est pas accessible publiquement. Tout accès complet au code source est soumis à un accord commercial préalable.
+              </p>
+            </div>
+          </div>
+        )}
 
         {project.github && (
           <a href={project.github} target="_blank" rel="noreferrer"
@@ -1059,10 +1084,10 @@ const TIMELINE = [
     done:true, now:true,
   },
   {
-    year:"Sept. 2025",
-    label:"Alternance",
+    year:"Nov. 2025",
+    label:"Alternance — AMJ Groupe",
     sub:"Cybersécurité & Réseaux",
-    detail:"En entreprise depuis le début du BTS. Administration des systèmes, sécurité des infrastructures, gestion des incidents.",
+    detail:"Support utilisateur et administration système chez AMJ Groupe — résolution des incidents utilisateurs, maintenance et dépannage des serveurs, administration Microsoft 365, Azure, Entra ID, Defender et LAPS. Veille quotidienne pour identifier et mettre en place des améliorations en matière de sécurité et d'efficacité opérationnelle.",
     done:true, now:true,
   },
   {
@@ -1234,9 +1259,9 @@ function EditorialStats() {
 
   const LINES = [
     { n:"01", text:"1ère année de BTS SIO option SISR" },
-    { n:"02", text:"3 projets personnels publiés en 2025" },
+    { n:"02", text:"4 projets personnels en cours de développement" },
     { n:"03", text:"Certification SecNumAcadémie — ANSSI" },
-    { n:"04", text:"En alternance dans la cybersécurité depuis septembre 2025" },
+    { n:"04", text:"En alternance chez AMJ Groupe depuis novembre 2025" },
   ];
 
   return (
@@ -1302,9 +1327,9 @@ function About() {
           BTS SIO SISR,<br />Nexa Digital School Paris.
         </h2>
         <p style={{ color:C.textMuted, marginBottom:16, fontSize:14.5, lineHeight:1.85 }}>
-          En alternance dans la cybersécurité depuis septembre 2025.
+          En alternance chez AMJ Groupe depuis novembre 2025.
           J'apprends l'administration réseau et la sécurité des infrastructures en cours,
-          et je construis des projets perso à côté — un scanner réseau en Python, un gestionnaire de pare-feu en Bash, une stack IA self-hosted.
+          et je construis des projets perso à côté — un scanner réseau en Python, un gestionnaire de pare-feu en Bash, une stack IA self-hosted, un outil de provisionnement de VM en PowerShell.
         </p>
         <p style={{ color:C.textMuted, fontSize:14.5, lineHeight:1.85 }}>
           Pas encore expert, mais je travaille dessus tous les jours.
@@ -1560,6 +1585,122 @@ function Projects() {
 
 
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// LAB
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+function Lab() {
+  const { C } = useTheme();
+  const tR = useRef(), cR = useRef();
+  const iT = useInView(tR), iC = useInView(cR);
+
+  const SPECS = [
+    { label:"Machine",  value:"MSI Vector 16 HX" },
+    { label:"CPU",      value:"Intel Core Ultra 7" },
+    { label:"RAM",      value:"32 Go DDR5" },
+    { label:"GPU",      value:"NVIDIA RTX 5070 Ti" },
+    { label:"Stockage", value:"1 To NVMe SSD" },
+    { label:"OS",       value:"Windows 11 Pro" },
+  ];
+
+  const STACK = ["WSL2 (Ubuntu)", "Docker Desktop", "VMware", "vazy", "GitHub Actions", "Traefik", "Git"];
+
+  const VMS = [
+    { name:"NETMAP + Fire-UX", desc:"VM partagée — développement et tests du scanner réseau et du gestionnaire pare-feu", color:"255,165,40" },
+    { name:"Jarvis Stack",     desc:"16 services Docker — Ollama, LiteLLM, Open WebUI, 5 agents CrewAI, mémoire Mem0+Qdrant, vision LLaVA, sandbox isolée, fine-tuning LoRA, CLI assistant, contrôle PC par gestes, CI/CD + scan sécurité quotidien, GitOps webhook. GPU passthrough RTX 5070 Ti.", color:"160,100,255"},
+  ];
+
+  return (
+    <section id="lab" style={{ padding:"clamp(80px,12vw,140px) clamp(24px,10vw,180px)",
+      background:C.surface, position:"relative", zIndex:1, transition:"background .55s" }}>
+
+      <div ref={tR} className={`reveal ${iT?"visible":""}`} style={{ marginBottom:52 }}>
+        <SectionLabel>Lab</SectionLabel>
+        <h2 style={{ fontFamily:T.font.display, fontSize:"clamp(30px,4vw,50px)",
+          color:C.textStrong, letterSpacing:"-.02em", fontWeight:700 }}>
+          Infrastructure perso.
+        </h2>
+        <p style={{ color:C.textMuted, marginTop:16, maxWidth:480, fontSize:14.5, lineHeight:1.85 }}>
+          Setup maison — machine principale, VMs de développement, stack logicielle,
+          et un serveur dédié en cours d'installation.
+        </p>
+      </div>
+
+      <div ref={cR} className={`reveal ${iC?"visible":""}`} style={{
+        display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(280px,1fr))", gap:20 }}>
+
+        {/* Machine principale */}
+        <div className="card-hover term-card" style={{ padding:"22px 24px" }}>
+          <div className="term-card-accent" />
+          <div style={{ fontFamily:T.font.mono, fontSize:10, color:C.accent,
+            letterSpacing:".14em", textTransform:"uppercase", marginBottom:18 }}>// machine principale</div>
+          {SPECS.map((s,i) => (
+            <div key={s.label} style={{ display:"flex", justifyContent:"space-between",
+              alignItems:"baseline", padding:"8px 0",
+              borderBottom: i < SPECS.length-1 ? `1px solid ${C.border}` : "none" }}>
+              <span style={{ fontFamily:T.font.mono, fontSize:11, color:C.textMuted,
+                letterSpacing:".06em" }}>{s.label}</span>
+              <span style={{ fontFamily:T.font.mono, fontSize:11.5, color:C.text,
+                fontWeight:500 }}>{s.value}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* VMs actives */}
+        <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
+          <div style={{ fontFamily:T.font.mono, fontSize:10, color:C.accent,
+            letterSpacing:".14em", textTransform:"uppercase", marginBottom:4 }}>// machines virtuelles</div>
+          {VMS.map(vm => (
+            <div key={vm.name} className="card-hover" style={{
+              padding:"14px 18px", border:`1px solid ${C.border}`, borderRadius:T.radius.md,
+              background:C.bg, position:"relative", overflow:"hidden" }}>
+              <div style={{ position:"absolute", left:0, top:0, bottom:0, width:2,
+                background:`rgb(${vm.color})`, borderRadius:"2px 0 0 2px" }} />
+              <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:7 }}>
+                <span style={{ width:6, height:6, borderRadius:"50%",
+                  background:`rgb(${vm.color})`, flexShrink:0,
+                  boxShadow:`0 0 6px rgba(${vm.color},.5)` }} />
+                <span style={{ fontFamily:T.font.mono, fontSize:12, color:C.textStrong,
+                  fontWeight:600 }}>{vm.name}</span>
+              </div>
+              <p style={{ fontFamily:T.font.mono, fontSize:11, color:C.textMuted,
+                lineHeight:1.65, paddingLeft:14 }}>{vm.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Stack + Serveur */}
+        <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
+          <div className="term-card" style={{ padding:"22px 24px" }}>
+            <div className="term-card-accent" />
+            <div style={{ fontFamily:T.font.mono, fontSize:10, color:C.accent,
+              letterSpacing:".14em", textTransform:"uppercase", marginBottom:16 }}>// stack logicielle</div>
+            <div style={{ display:"flex", flexWrap:"wrap", gap:7 }}>
+              {STACK.map(s => <Tag key={s}>{s}</Tag>)}
+            </div>
+          </div>
+
+          <div style={{ padding:"18px 20px", border:`1px dashed ${C.borderHigh}`,
+            borderRadius:T.radius.md, background:C.bg }}>
+            <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
+              <span style={{ fontFamily:T.font.display, fontSize:13, color:C.textMuted,
+                fontWeight:600 }}>Serveur dédié H24</span>
+              <span style={{ fontFamily:T.font.mono, fontSize:8.5, color:C.warn,
+                background:`${C.warn}10`, padding:"2px 8px", borderRadius:3,
+                letterSpacing:".1em", border:`1px solid ${C.warn}33`,
+                marginLeft:"auto" }}>BIENTÔT</span>
+            </div>
+            <p style={{ fontFamily:T.font.mono, fontSize:11, color:C.textMuted, lineHeight:1.7 }}>
+              Serveur d'entreprise récupéré — services permanents, monitoring réseau,
+              reverse proxy Traefik, déploiements CI/CD automatisés.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 // VEILLE TECHNOLOGIQUE
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 function LiveDot() {
@@ -1668,13 +1809,28 @@ function CERTFeed() {
 
   const load = async () => {
     setLoading(true); setErr(false);
+    const CERT_URL = "https://www.cert.ssi.gouv.fr/feed/";
+    const proxies = [
+      async () => {
+        const r = await fetch("https://corsproxy.io/?" + encodeURIComponent(CERT_URL));
+        if (!r.ok) throw new Error();
+        return await r.text();
+      },
+      async () => {
+        const r = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(CERT_URL));
+        if (!r.ok) throw new Error();
+        const d = await r.json();
+        return d.contents;
+      },
+    ];
     try {
-      const proxy = "https://api.allorigins.win/get?url=" + encodeURIComponent("https://www.cert.ssi.gouv.fr/feed/");
-      const r = await fetch(proxy);
-      if (!r.ok) throw new Error();
-      const d = await r.json();
+      let xmlText = null;
+      for (const proxy of proxies) {
+        try { xmlText = await proxy(); if (xmlText) break; } catch {}
+      }
+      if (!xmlText) throw new Error();
       const parser = new DOMParser();
-      const xml = parser.parseFromString(d.contents, "text/xml");
+      const xml = parser.parseFromString(xmlText, "text/xml");
       const entries = Array.from(xml.querySelectorAll("item")).slice(0, 6);
       setItems(entries.map(el => ({
         title:   el.querySelector("title")?.textContent   || "",
@@ -1818,7 +1974,7 @@ function Contact() {
     e.preventDefault();
     setStatus("sending");
     try {
-      const res = await fetch("https://formspree.io/f/xpwzgkno", {
+      const res = await fetch("https://formspree.io/f/mlgvoybr", {
         method:"POST",
         headers:{ "Content-Type":"application/json", "Accept":"application/json" },
         body: JSON.stringify({ name:form.name, email:form.email, message:form.message }),
@@ -1899,8 +2055,8 @@ function Contact() {
           style={{ display:"flex", flexDirection:"column", gap:14 }}>
           {[
             { icon:<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>, label:"anthonycernon@gmail.com", href:"mailto:anthonycernon@gmail.com" },
-            { icon:<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>, label:"LinkedIn (bientôt)", href:"#" },
-            { icon:<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>, label:"GitHub (bientôt)", href:"#" },
+            { icon:<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>, label:"linkedin.com/in/anthony-cernon", href:"https://www.linkedin.com/in/anthony-cernon-178973367/" },
+            { icon:<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>, label:"github.com/spp4tme", href:"https://github.com/spp4tme" },
           ].map(l => (
             <a key={l.label} href={l.href}
               style={{ display:"flex", alignItems:"center", gap:12,
@@ -2298,6 +2454,8 @@ function Portfolio() {
         <Certifications />
         <Divider />
         <Projects />
+        <Divider />
+        <Lab />
         <Divider />
         <Veille />
         <Divider />
