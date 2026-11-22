@@ -443,27 +443,27 @@ function useScrollProgress() {
 const SKILL_DOMAINS = [
   {
     id:"networks", label:"Réseaux & Protocoles", accent:"255,165,40",
-    items:["TCP/IP","Modèle OSI","DNS / DHCP","HTTP / HTTPS","ARP","ICMP","mDNS","VPN","Wi-Fi (WPA2/3)","Routage inter-VLAN","NAT / PAT","Analyse de trafic","Wireshark"],
+    items:["TCP/IP","Modèle OSI","DNS / DHCP","HTTP / HTTPS","ARP","ICMP","mDNS","VPN","Wi-Fi (WPA2/3)","Routage inter-VLAN","NAT / PAT","Analyse de trafic","Wireshark","DMZ / segmentation","pfSense","Filtrage au moindre privilège","ACL Tailscale"],
   },
   {
     id:"linux", label:"Systèmes Linux", accent:"60,185,155",
-    items:["Debian / Ubuntu","Administration Linux","iptables","SSH","Systemd","Gestion des droits","Logs & Monitoring","Pare-feu","Apache / Nginx","Samba / NFS","Cron","Audit de sécurité"],
+    items:["Debian / Ubuntu","Administration Linux","iptables","SSH","Systemd","Gestion des droits","Logs & Monitoring","Pare-feu","Apache / Nginx","Samba / NFS","Cron","Audit de sécurité","UFW","SSH par clé uniquement","Durcissement (hardening)","Sandbox systemd","PostgreSQL","Sauvegardes restic","Raspberry Pi"],
   },
   {
     id:"windows", label:"Windows & Active Directory", accent:"0,168,232",
-    items:["Windows Server 2019/2022","Active Directory","GPO","DHCP / DNS Windows","Remote Desktop","PowerShell","Gestion des utilisateurs","NTFS / partages","Hyper-V","VirtualBox","VMware","Microsoft 365","Azure","Entra ID","Microsoft Defender","LAPS","Support utilisateur"],
+    items:["Windows Server 2019/2022","Active Directory","GPO","DHCP / DNS Windows","Remote Desktop","PowerShell","Gestion des utilisateurs","NTFS / partages","Hyper-V","VirtualBox","VMware","Microsoft 365","Azure","Entra ID","Microsoft Defender","LAPS","Support utilisateur","Modèle AGDLP","Délégation de contrôle","Politique de mots de passe (PSO)","GLPI","Windows Admin Center"],
   },
   {
     id:"dev", label:"Développement", accent:"40,200,120",
-    items:["Python 3.10+","Bash 5+","HTML / CSS","JavaScript","PHP","Git / GitHub","API REST","Raw Sockets","WebGL 3D","Scripts système","Terminal UI"],
+    items:["Python 3.10+","Bash 5+","HTML / CSS","JavaScript","PHP","Git / GitHub","API REST","Raw Sockets","WebGL 3D","Scripts système","Terminal UI","FastAPI","Tests pytest / Pester"],
   },
   {
     id:"infra", label:"Infrastructure & DevOps", accent:"75,142,255",
-    items:["Docker","Docker Compose","Traefik","CI/CD GitHub Actions","GitOps","WSL2","GPU Passthrough","Nginx","Reverse Proxy","Monitoring réseau","Grafana","Prometheus","Authentik SSO","Tailscale","n8n"],
+    items:["Docker","Docker Compose","Traefik","CI/CD GitHub Actions","GitOps","WSL2","GPU Passthrough","Nginx","Reverse Proxy","Monitoring réseau","Grafana","Prometheus","Authentik SSO","Tailscale","n8n","Proxmox VE","Caddy","CA interne / HTTPS","Snapshots & sauvegardes"],
   },
   {
     id:"offensive", label:"Sécurité offensive", accent:"220,70,70",
-    items:["Nmap / NSE","Wireshark","Reconnaissance réseau","Port scan TCP SYN","OS Fingerprinting","Banner Grabbing","CVE Enrichissement","ARP Discovery","SSL / TLS","fail2ban","IDS / IPS"],
+    items:["Nmap / NSE","Wireshark","Reconnaissance réseau","Port scan TCP SYN","OS Fingerprinting","Banner Grabbing","CVE Enrichissement","ARP Discovery","SSL / TLS","fail2ban","IDS / IPS","2FA / TOTP","Détection de connexions suspectes","En-têtes HSTS / COOP","Moindre privilège"],
   },
   {
     id:"ai", label:"IA & LLM", accent:"160,100,255",
@@ -488,6 +488,18 @@ const PROJECTS = [
     desc:"Outil PowerShell qui monte une salle de TP virtualisée à la commande — une ligne, une VM prête en quelques secondes. Zéro dépendance : rien de plus que ce que Windows livre.",
     detail:"Provisionnement de machines virtuelles par clones liés VMware : création, remise à zéro par instantané, VM éphémères, labos multi-machines décrits en JSON, réserve de VM chaudes, personnalisation de l'invité par guestinfo (nom d'hôte, adressage statique, clé SSH), écran distant VNC, rapport HTML, sortie JSON. Architecture en trois couches — interface, logique, pilote d'hyperviseur — dont le contrat est vérifié par analyse syntaxique : un second pilote VirtualBox prouve mécaniquement la portabilité. 246 tests Pester qui tournent sans hyperviseur grâce à un faux pilote, intégration continue GitHub Actions (tests, PSScriptAnalyzer, syntaxe, encodage). PowerShell 5.1, aucune dépendance externe.",
     tags:["PowerShell","VMware","Automatisation","Tests"], github:"https://github.com/spp4tme/VAZY" },
+  { num:"05", status:"wip", title:"Bourse — alertes marché auto-hébergées",
+    desc:"Application web d'alertes boursières et crypto hébergée sur un Raspberry Pi : HTTPS, double authentification, notifications push, compte démo de type courtier. Aucun service cloud payant.",
+    detail:"Application FastAPI + PostgreSQL avec worker planifié, sources de données gratuites, signaux coupés automatiquement quand leur fiabilité n'est pas prouvée statistiquement. Sécurité : double authentification TOTP avec codes de secours, journal des connexions et alerte push sur nouvelle adresse, déconnexion des autres appareils, sessions à durée limitée, mots de passe hachés (bcrypt), en-têtes HSTS/COOP, protection contre l'injection de formules CSV, audit complet suivi de correctifs. Exploitation : services systemd cloisonnés (sandbox), Caddy en reverse proxy HTTPS avec autorité de certification locale, pare-feu limité au réseau local et à Tailscale, sauvegardes automatiques surveillées, page de santé. 517 tests automatisés.",
+    tags:["Python","FastAPI","PostgreSQL","Sécurité","2FA"], github:null, restricted:true },
+  { num:"06", status:"wip", title:"Serveur Raspberry Pi 5 sécurisé",
+    desc:"Raspberry Pi 5 transformé en serveur d'hébergement durci : accès SSH par clé uniquement, pare-feu UFW, comptes cloisonnés, accès distant par Tailscale.",
+    detail:"Ubuntu 24.04 sur SSD USB. Séparation des rôles par comptes dédiés (administration, application, services) avec dossiers personnels fermés aux autres comptes ; SSH par clé uniquement, connexion root interdite ; UFW : règles limitées au réseau local et à l'interface Tailscale, nettoyage des règles devenues inutiles lors d'un audit ; reverse proxy Caddy avec HTTPS interne ; services systemd avec protections (ProtectHome, bac à sable) ; sauvegardes restic puis sauvegarde applicative surveillée ; supervision Prometheus / Grafana ; mises à jour de sécurité et redémarrage noyau planifiés ; accès distant via Tailscale sans exposition sur Internet.",
+    tags:["Linux","UFW","SSH","Tailscale","Hardening"], github:null, restricted:true },
+  { num:"07", status:"done", title:"Ateliers Proxmox M2L — DMZ, Active Directory, GLPI",
+    desc:"Trois ateliers sur un nœud Proxmox VE : architecture réseau WAN / LAN / DMZ derrière pfSense, domaine Active Directory complet, et GLPI pour le parc et les tickets. Accès distant isolé par Tailscale.",
+    detail:"DMZ : pare-feu pfSense à trois interfaces, client Windows en LAN, serveurs Nginx en DMZ (HTTP puis HTTPS auto-signé), filtrage au moindre privilège, NAT, fiche de recette avec tests des flux autorisés et bloqués. Active Directory : domaine m2l.lan, unités d'organisation, comptes, groupes (modèle AGDLP), partages et droits NTFS, quatre GPO, politique de mots de passe différenciée, délégation de réinitialisation de mots de passe, administration à distance (RSAT), recette automatisée de 52 tests, scripts PowerShell rejouables. GLPI : VM Debian (Apache / PHP / MariaDB), inventaire du parc avec agent GLPI, profils et droits, gestion des tickets, sauvegarde. Sécurisation de l'accès au nœud : seconde instance Tailscale isolée, ACL avec tests intégrés interdisant tout flux du serveur vers le poste.",
+    tags:["Proxmox","pfSense","Active Directory","GLPI","Tailscale"], github:null, restricted:true },
 ];
 
 
@@ -1259,7 +1271,7 @@ function EditorialStats() {
 
   const LINES = [
     { n:"01", text:"1ère année de BTS SIO option SISR" },
-    { n:"02", text:"4 projets personnels en cours de développement" },
+    { n:"02", text:"7 projets et ateliers : développement, sécurité, réseau" },
     { n:"03", text:"Certification SecNumAcadémie — ANSSI" },
     { n:"04", text:"En alternance chez AMJ Groupe depuis novembre 2025" },
   ];
@@ -1601,11 +1613,13 @@ function Lab() {
     { label:"OS",       value:"Windows 11 Pro" },
   ];
 
-  const STACK = ["WSL2 (Ubuntu)", "Docker Desktop", "VMware", "vazy", "GitHub Actions", "Traefik", "Git"];
+  const STACK = ["WSL2 (Ubuntu)", "Docker Desktop", "VMware", "vazy", "GitHub Actions", "Traefik", "Git", "Proxmox VE", "pfSense", "Tailscale", "Caddy"];
 
   const VMS = [
     { name:"NETMAP + Fire-UX", desc:"VM partagée — développement et tests du scanner réseau et du gestionnaire pare-feu", color:"255,165,40" },
     { name:"Jarvis Stack",     desc:"16 services Docker — Ollama, LiteLLM, Open WebUI, 5 agents CrewAI, mémoire Mem0+Qdrant, vision LLaVA, sandbox isolée, fine-tuning LoRA, CLI assistant, contrôle PC par gestes, CI/CD + scan sécurité quotidien, GitOps webhook. GPU passthrough RTX 5070 Ti.", color:"160,100,255"},
+    { name:"Raspberry Pi 5 — serveur Bourse", desc:"Ubuntu 24.04, SSH par clé, UFW, comptes cloisonnés, Caddy HTTPS, PostgreSQL, accès distant Tailscale, sauvegardes surveillées.", color:"60,185,155" },
+    { name:"Proxmox M2L — ateliers", desc:"pfSense (WAN/LAN/DMZ), Windows Server 2022 Active Directory, poste Windows 10, serveurs Nginx en DMZ, GLPI sur Debian.", color:"255,100,100" },
   ];
 
   return (
