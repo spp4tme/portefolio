@@ -1634,7 +1634,7 @@ function Lab() {
         </h2>
         <p style={{ color:C.textMuted, marginTop:16, maxWidth:480, fontSize:14.5, lineHeight:1.85 }}>
           Setup maison — machine principale, VMs de développement, stack logicielle,
-          et un serveur dédié en cours d'installation.
+          et un serveur dédié H24 (Raspberry Pi 5).
         </p>
       </div>
 
@@ -1692,19 +1692,21 @@ function Lab() {
             </div>
           </div>
 
-          <div style={{ padding:"18px 20px", border:`1px dashed ${C.borderHigh}`,
+          <div style={{ padding:"18px 20px", border:`1px solid ${C.borderHigh}`,
             borderRadius:T.radius.md, background:C.bg }}>
             <div style={{ display:"flex", alignItems:"center", gap:8, marginBottom:10 }}>
               <span style={{ fontFamily:T.font.display, fontSize:13, color:C.textMuted,
-                fontWeight:600 }}>Serveur dédié H24</span>
-              <span style={{ fontFamily:T.font.mono, fontSize:8.5, color:C.warn,
-                background:`${C.warn}10`, padding:"2px 8px", borderRadius:3,
-                letterSpacing:".1em", border:`1px solid ${C.warn}33`,
-                marginLeft:"auto" }}>BIENTÔT</span>
+                fontWeight:600 }}>Serveur dédié H24 — Raspberry Pi 5</span>
+              <span style={{ fontFamily:T.font.mono, fontSize:8.5, color:C.success,
+                background:`${C.success}10`, padding:"2px 8px", borderRadius:3,
+                letterSpacing:".1em", border:`1px solid ${C.success}33`,
+                marginLeft:"auto" }}>EN LIGNE</span>
             </div>
             <p style={{ fontFamily:T.font.mono, fontSize:11, color:C.textMuted, lineHeight:1.7 }}>
-              Serveur d'entreprise récupéré — services permanents, monitoring réseau,
-              reverse proxy Traefik, déploiements CI/CD automatisés.
+              Raspberry Pi 5 (16 Go, SSD) allumé en permanence — application Bourse,
+              PostgreSQL, reverse proxy Caddy en HTTPS, supervision Prometheus / Grafana,
+              sauvegardes surveillées. Durci (SSH par clé, UFW, comptes cloisonnés) et
+              joignable uniquement via Tailscale.
             </p>
           </div>
         </div>
