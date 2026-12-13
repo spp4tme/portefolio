@@ -37,8 +37,8 @@ const DARK = {
   borderHigh:  "#252c42",
   text:        "#d8dced",
   textStrong:  "#ffffff",
-  textMuted:   "#5e6a88",
-  textDim:     "#3a4258",
+  textMuted:   "#8f9bb8",
+  textDim:     "#6b7694",
   accent:      "#4b8eff",
   accentSoft:  "#7eb3ff",
   accentGlow:  "#4b8eff22",
@@ -57,7 +57,7 @@ const LIGHT = {
   text:        "#1c2238",
   textStrong:  "#080c18",
   textMuted:   "#56607a",
-  textDim:     "#a0aabe",
+  textDim:     "#76819b",
   accent:      "#2356d8",
   accentSoft:  "#4b8eff",
   accentGlow:  "#2356d814",
@@ -127,7 +127,6 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:600px;backgrou
 .card-hover{transition:transform .25s cubic-bezier(.22,.68,0,1.2),box-shadow .25s ease,border-color .25s ease}
 .card-hover:hover{transform:translateY(-4px);box-shadow:${isDark?'0 4px 32px rgba(0,0,0,.45)':'0 4px 24px rgba(0,0,0,.12)'};border-color:${C.borderHigh}!important}
 .tag{transition:color .2s,border-color .2s,background .2s}
-.tag:hover{color:${C.accentSoft}!important;border-color:${C.accent}33!important;background:${C.accentGlow}!important}
 #cursor-glow{position:fixed;pointer-events:none;z-index:9999;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,${C.accentGlow} 0%,transparent 70%);transform:translate(-50%,-50%);opacity:${isDark?1:0};transition:opacity .4s ease}
 
 /* hamburger (mobile) */
@@ -179,7 +178,7 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:600px;backgrou
 }
 .nav-link:hover{color:${C.text};background:${C.surface}}
 .nav-link.active{color:${C.accent};background:${C.accentGlow}}
-.nav-num{font-size:8.5px;opacity:.5;letter-spacing:.08em;color:inherit;line-height:1}
+.nav-num{font-size:10px;opacity:.7;letter-spacing:.08em;color:inherit;line-height:1}
 .nav-mobile-btn{display:none;align-items:center;justify-content:center;
   background:${C.surface};border:1px solid ${C.border};
   border-radius:6px;cursor:pointer;padding:0 12px;height:32px;
@@ -297,7 +296,7 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:600px;backgrou
 /* hero meta strip */
 .hero-meta{
   display:flex;align-items:center;gap:0;
-  font-family:${T.font.mono};font-size:10.5px;
+  font-family:${T.font.mono};font-size:11px;
   color:${C.textMuted};letter-spacing:.06em;
   border-top:1px solid ${C.border};
   padding-top:20px;margin-top:8px;
@@ -335,22 +334,21 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:600px;backgrou
 .skill-node-dot{
   position:absolute;left:-31px;top:3px;width:11px;height:11px;
   border-radius:50%;background:rgb(var(--sac));border:2px solid ${C.surface};
-  box-shadow:0 0 5px rgba(var(--sac),.4);transition:box-shadow .25s;z-index:1;
+  box-shadow:0 0 4px rgba(var(--sac),.25);transition:box-shadow .25s;z-index:1;
 }
-.skill-node:hover .skill-node-dot{box-shadow:0 0 14px rgba(var(--sac),.7)}
+.skill-node:hover .skill-node-dot{box-shadow:0 0 10px rgba(var(--sac),.5)}
 .skill-node-label{
-  font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;letter-spacing:-.01em;
+  font-family:'Syne',sans-serif;font-size:15px;font-weight:700;letter-spacing:-.01em;
   color:${C.textStrong};margin-bottom:10px;transition:color .2s;
 }
-.skill-node:hover .skill-node-label{color:rgb(var(--sac))}
-.skill-node-tags{display:flex;flex-wrap:wrap;gap:5px}
+.skill-node:hover .skill-node-label{color:${isDark?C.accentSoft:C.accent}}
+.skill-node-tags{display:flex;flex-wrap:wrap;gap:6px}
 .skill-tag-item{
-  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.03em;
-  padding:3px 9px;border-radius:3px;cursor:default;
-  background:rgba(var(--sac),.08);color:rgba(var(--sac),.8);border:1px solid rgba(var(--sac),.18);
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.02em;
+  padding:4px 10px;border-radius:3px;cursor:default;
+  background:rgba(var(--sac),${isDark?.06:.07});color:${C.text};border:1px solid rgba(var(--sac),${isDark?.22:.3});
   transition:background .15s,color .15s,border-color .15s;
 }
-.skill-node:hover .skill-tag-item{background:rgba(var(--sac),.15);color:rgb(var(--sac));border-color:rgba(var(--sac),.3)}
 
 /* ── PROJECT GRID ── */
 .proj-grid{
@@ -381,11 +379,11 @@ body::after{content:'';position:fixed;top:0;left:0;right:0;height:600px;backgrou
   margin-bottom:14px;
 }
 .proj-card-num{
-  font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
   letter-spacing:.16em;text-transform:uppercase;opacity:.9;
 }
 .proj-card-badge{
-  font-family:'JetBrains Mono',monospace;font-size:9px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;
   letter-spacing:.07em;text-transform:uppercase;
   padding:3px 9px;border-radius:4px;
 }
@@ -466,61 +464,65 @@ function useScrollProgress() {
 // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 const SKILL_DOMAINS = [
   {
-    id:"networks", label:"Réseaux & Protocoles", accent:"255,165,40",
+    id:"networks", label:"Réseaux & Protocoles", accent:"196,150,92",
     items:["TCP/IP","Modèle OSI","DNS / DHCP","HTTP / HTTPS","ARP","ICMP","mDNS","VPN","Wi-Fi (WPA2/3)","Routage inter-VLAN","NAT / PAT","Analyse de trafic","Wireshark","DMZ / segmentation","pfSense","Filtrage au moindre privilège","ACL Tailscale"],
   },
   {
-    id:"linux", label:"Systèmes Linux", accent:"60,185,155",
-    items:["Debian / Ubuntu","Administration Linux","iptables","SSH","Systemd","Gestion des droits","Logs & Monitoring","Pare-feu","Apache / Nginx","Samba / NFS","Cron","Audit de sécurité","UFW","SSH par clé uniquement","Durcissement (hardening)","Sandbox systemd","PostgreSQL","Sauvegardes restic","Raspberry Pi"],
+    id:"linux", label:"Systèmes Linux", accent:"96,160,146",
+    items:["Debian / Ubuntu","Administration Linux","iptables","SSH","Systemd","Gestion des droits","Logs & Monitoring","Pare-feu","Apache / Nginx","Samba / NFS","Cron","Audit de sécurité","UFW","SSH par clé uniquement","Durcissement (hardening)","Sandbox systemd","PostgreSQL","Sauvegardes restic","Raspberry Pi","Services Linux (systemd units)","Mises à jour de sécurité"],
   },
   {
-    id:"windows", label:"Windows & Active Directory", accent:"0,168,232",
-    items:["Windows Server 2019/2022","Active Directory","GPO","DHCP / DNS Windows","Remote Desktop","PowerShell","Gestion des utilisateurs","NTFS / partages","Hyper-V","VirtualBox","VMware","Microsoft 365","Azure","Entra ID","Microsoft Defender","LAPS","Support utilisateur","Modèle AGDLP","Délégation de contrôle","Politique de mots de passe (PSO)","GLPI","Windows Admin Center"],
+    id:"windows", label:"Windows & Active Directory", accent:"92,148,184",
+    items:["Windows Server 2019/2022","Active Directory","GPO","DHCP / DNS Windows","Remote Desktop","PowerShell","Gestion des utilisateurs","NTFS / partages","Hyper-V","VirtualBox","VMware","Microsoft 365","Azure","Entra ID","Microsoft Defender","LAPS","Support utilisateur","Modèle AGDLP","Délégation de contrôle","Politique de mots de passe (PSO)","GLPI","Windows Admin Center","RSAT","Recettes de tests automatisées"],
   },
   {
-    id:"dev", label:"Développement", accent:"40,200,120",
-    items:["Python 3.10+","Bash 5+","HTML / CSS","JavaScript","PHP","Git / GitHub","API REST","Raw Sockets","WebGL 3D","Scripts système","Terminal UI","FastAPI","Tests pytest / Pester"],
+    id:"dev", label:"Développement", accent:"102,164,128",
+    items:["Python 3.10+","Bash 5+","HTML / CSS","JavaScript","PHP","Git / GitHub","API REST","Raw Sockets","WebGL 3D","Scripts système","Terminal UI","FastAPI","Tests pytest / Pester","Node.js","Rust","PWA","JSON / TOML","Intégration continue"],
   },
   {
-    id:"infra", label:"Infrastructure & DevOps", accent:"75,142,255",
-    items:["Docker","Docker Compose","Traefik","CI/CD GitHub Actions","GitOps","WSL2","GPU Passthrough","Nginx","Reverse Proxy","Monitoring réseau","Grafana","Prometheus","Authentik SSO","Tailscale","n8n","Proxmox VE","Caddy","CA interne / HTTPS","Snapshots & sauvegardes"],
+    id:"infra", label:"Infrastructure & DevOps", accent:"110,140,200",
+    items:["Docker","Docker Compose","Traefik","CI/CD GitHub Actions","GitOps","WSL2","GPU Passthrough","Nginx","Reverse Proxy","Monitoring réseau","Grafana","Prometheus","Authentik SSO","Tailscale","n8n","Proxmox VE","Caddy","CA interne / HTTPS","Snapshots & sauvegardes","Images Docker multi-architecture","Releases & SemVer","Bastion SSH"],
   },
   {
-    id:"offensive", label:"Sécurité offensive", accent:"220,70,70",
-    items:["Nmap / NSE","Wireshark","Reconnaissance réseau","Port scan TCP SYN","OS Fingerprinting","Banner Grabbing","CVE Enrichissement","ARP Discovery","SSL / TLS","fail2ban","IDS / IPS","2FA / TOTP","Détection de connexions suspectes","En-têtes HSTS / COOP","Moindre privilège"],
+    id:"offensive", label:"Sécurité offensive", accent:"190,110,110",
+    items:["Nmap / NSE","Wireshark","Reconnaissance réseau","Port scan TCP SYN","OS Fingerprinting","Banner Grabbing","CVE Enrichissement","ARP Discovery","SSL / TLS","fail2ban","IDS / IPS","2FA / TOTP","Détection de connexions suspectes","En-têtes HSTS / COOP","Moindre privilège","Passkeys / WebAuthn","Journal d'audit","Audit de posture","Détection de ransomware","Analyse de code (CodeQL)","Scan de vulnérabilités (Trivy)","Dependabot / OpenSSF Scorecard"],
   },
   {
-    id:"ai", label:"IA & LLM", accent:"160,100,255",
+    id:"ai", label:"IA & LLM", accent:"142,120,190",
     items:["LLM Self-Hosted","Ollama","CrewAI","LoRA Fine-tuning","Vision Multimodale","RAG","Mémoire long terme","Agents autonomes"],
   },
 ];
 
 const PROJECTS = [
-  { num:"01", status:"wip", title:"Fire-UX",
+  { num:"01", status:"wip", title:"Corvus — bastion SSH de poche",
+    desc:"Bastion SSH auto-hébergé, utilisable depuis le navigateur du téléphone via Tailscale : terminal, fichiers, git, supervision et défense. Sans cloud, sans télémétrie, sans IA.",
+    detail:"Application web (PWA) Node.js pensée d'abord pour le téléphone : terminal, fichiers, git, supervision et Docker sur ses machines en SSH. Comptes avec TOTP obligatoire, passkeys, rôles, droits par hôte et journal d'audit infalsifiable. Agent facultatif en Rust (3 Mo, aucun port ouvert sur l'hôte) : retour arrière sur les fichiers, aperçu des commandes risquées, radiographie des processus, blocage de ransomware. Audit de posture par hôte avec corrections guidées, playbooks désactivés par défaut, notifications configurables, comparaison de configurations entre hôtes. Livré en archive Linux et image Docker (amd64, arm64), avec CI, CodeQL et OpenSSF Scorecard. Écoute uniquement en local, exposé par tailscale serve.",
+    tags:["Node.js","Rust","SSH","Tailscale","Docker","Sécurité"], github:"https://github.com/spp4tme/Corvus-" },
+  { num:"02", status:"wip", title:"Fire-UX",
     desc:"Script Bash interactif pour administrer le pare-feu Linux via iptables depuis un terminal coloré et structuré — sans connaître la syntaxe iptables par cœur.",
     detail:"Interface CLI entièrement en Bash pur. Gestion des règles iptables (INPUT, OUTPUT, FORWARD), persistance des règles, mode interactif avec menus colorés. Compatible Linux, Bash 5+, licence MIT.",
     tags:["Bash","iptables","Linux"], github:"https://github.com/spp4tme/fire-ux" },
-  { num:"02", status:"wip", title:"NETMAP",
+  { num:"03", status:"wip", title:"NETMAP",
     desc:"Scanner réseau offensif en Python pur — zéro dépendance externe. Découverte ARP + mDNS, port scan TCP SYN, banner grabbing, fingerprinting OS, enrichissement CVE.",
     detail:"Scanner réseau écrit en Python 3.10+ sans aucune dépendance externe. Découverte d'hôtes via ARP + mDNS/Bonjour, mesure de latence ICMP, port scan TCP SYN, banner grabbing, fingerprinting OS, enrichissement CVE automatique, rapport WebGL 3D interactif. Licence MIT.",
     tags:["Python","Réseau","Sécurité"], github:"https://github.com/spp4tme/NETMAP" },
-  { num:"03", status:"wip", title:"Jarvis — Self-Hosted AI Stack",
+  { num:"04", status:"wip", title:"Jarvis — Self-Hosted AI Stack",
     desc:"16 services Docker orchestrés localement — LLM self-hosted, agents IA, mémoire long terme, vision, sandbox, fine-tuning, contrôle PC par gestes. Zéro cloud obligatoire.",
     detail:"Stack complète : Ollama (6 modèles dont deepseek-r1:14b, qwen2.5-coder, llava), LiteLLM proxy, Open WebUI, 5 agents CrewAI spécialisés (research/code/rag/devops/security), IA constitutionnelle, vote multi-modèles, mémoire Mem0+Qdrant, vision LLaVA+Moondream, sandbox Docker isolée, fine-tuning LoRA Unsloth, CLI assistant (9 outils), contrôle PC par gestes MediaPipe, code reviewer webhook GitHub, infrastructure auto-réparatrice, CI/CD GitHub Actions + scan Trivy quotidien, GitOps webhook, reverse proxy Traefik TLS, accès distant Tailscale. 27 tests pytest.",
     tags:["Docker","WSL2","LLM","CrewAI"], github:null, restricted:true },
-  { num:"04", status:"wip", title:"vazy",
+  { num:"05", status:"wip", title:"vazy",
     desc:"Outil PowerShell qui monte une salle de TP virtualisée à la commande — une ligne, une VM prête en quelques secondes. Zéro dépendance : rien de plus que ce que Windows livre.",
     detail:"Provisionnement de machines virtuelles par clones liés VMware : création, remise à zéro par instantané, VM éphémères, labos multi-machines décrits en JSON, réserve de VM chaudes, personnalisation de l'invité par guestinfo (nom d'hôte, adressage statique, clé SSH), écran distant VNC, rapport HTML, sortie JSON. Architecture en trois couches — interface, logique, pilote d'hyperviseur — dont le contrat est vérifié par analyse syntaxique : un second pilote VirtualBox prouve mécaniquement la portabilité. 246 tests Pester qui tournent sans hyperviseur grâce à un faux pilote, intégration continue GitHub Actions (tests, PSScriptAnalyzer, syntaxe, encodage). PowerShell 5.1, aucune dépendance externe.",
     tags:["PowerShell","VMware","Automatisation","Tests"], github:"https://github.com/spp4tme/VAZY" },
-  { num:"05", status:"wip", title:"Bourse — alertes marché auto-hébergées",
+  { num:"06", status:"wip", title:"Bourse — alertes marché auto-hébergées",
     desc:"Application web d'alertes boursières et crypto hébergée sur un Raspberry Pi : HTTPS, double authentification, notifications push, compte démo de type courtier. Aucun service cloud payant.",
     detail:"Application FastAPI + PostgreSQL avec worker planifié, sources de données gratuites, signaux coupés automatiquement quand leur fiabilité n'est pas prouvée statistiquement. Sécurité : double authentification TOTP avec codes de secours, journal des connexions et alerte push sur nouvelle adresse, déconnexion des autres appareils, sessions à durée limitée, mots de passe hachés (bcrypt), en-têtes HSTS/COOP, protection contre l'injection de formules CSV, audit complet suivi de correctifs. Exploitation : services systemd cloisonnés (sandbox), Caddy en reverse proxy HTTPS avec autorité de certification locale, pare-feu limité au réseau local et à Tailscale, sauvegardes automatiques surveillées, page de santé. 517 tests automatisés.",
     tags:["Python","FastAPI","PostgreSQL","Sécurité","2FA"], github:null, restricted:true },
-  { num:"06", status:"wip", title:"Serveur Raspberry Pi 5 sécurisé",
+  { num:"07", status:"wip", title:"Serveur Raspberry Pi 5 sécurisé",
     desc:"Raspberry Pi 5 transformé en serveur d'hébergement durci : accès SSH par clé uniquement, pare-feu UFW, comptes cloisonnés, accès distant par Tailscale.",
     detail:"Ubuntu 24.04 sur SSD USB. Séparation des rôles par comptes dédiés (administration, application, services) avec dossiers personnels fermés aux autres comptes ; SSH par clé uniquement, connexion root interdite ; UFW : règles limitées au réseau local et à l'interface Tailscale, nettoyage des règles devenues inutiles lors d'un audit ; reverse proxy Caddy avec HTTPS interne ; services systemd avec protections (ProtectHome, bac à sable) ; sauvegardes restic puis sauvegarde applicative surveillée ; supervision Prometheus / Grafana ; mises à jour de sécurité et redémarrage noyau planifiés ; accès distant via Tailscale sans exposition sur Internet.",
     tags:["Linux","UFW","SSH","Tailscale","Hardening"], github:null, restricted:true },
-  { num:"07", status:"done", title:"Ateliers Proxmox M2L — DMZ, Active Directory, GLPI",
+  { num:"08", status:"done", title:"Ateliers Proxmox M2L — DMZ, Active Directory, GLPI",
     desc:"Trois ateliers sur un nœud Proxmox VE : architecture réseau WAN / LAN / DMZ derrière pfSense, domaine Active Directory complet, et GLPI pour le parc et les tickets. Accès distant isolé par Tailscale.",
     detail:"DMZ : pare-feu pfSense à trois interfaces, client Windows en LAN, serveurs Nginx en DMZ (HTTP puis HTTPS auto-signé), filtrage au moindre privilège, NAT, fiche de recette avec tests des flux autorisés et bloqués. Active Directory : domaine m2l.lan, unités d'organisation, comptes, groupes (modèle AGDLP), partages et droits NTFS, quatre GPO, politique de mots de passe différenciée, délégation de réinitialisation de mots de passe, administration à distance (RSAT), recette automatisée de 52 tests, scripts PowerShell rejouables. GLPI : VM Debian (Apache / PHP / MariaDB), inventaire du parc avec agent GLPI, profils et droits, gestion des tickets, sauvegarde. Sécurisation de l'accès au nœud : seconde instance Tailscale isolée, ACL avec tests intégrés interdisant tout flux du serveur vers le poste.",
     tags:["Proxmox","pfSense","Active Directory","GLPI","Tailscale"], github:null, restricted:true },
@@ -536,7 +538,7 @@ const NAV_MENU = [
   { id:"certs",    label:"Certifications", icon:"◑", num:"05", subs:[] },
   { id:"projects", label:"Projets",        icon:"◇", num:"06", subs:[] },
   { id:"lab",      label:"Lab",            icon:"◈", num:"07", subs:[] },
-  { id:"veille",   label:"Veille",         icon:"?",  num:"08", subs:[] },
+  { id:"veille",   label:"Veille",         icon:"◍",  num:"08", subs:[] },
   { id:"contact",  label:"Contact",        icon:"◻", num:"09", subs:[] },
 ];
 
@@ -597,7 +599,7 @@ function Tag({ children, accent }) {
   const { C } = useTheme();
   return (
     <span className="tag" style={{
-      fontFamily:T.font.mono, fontSize:10, letterSpacing:".06em",
+      fontFamily:T.font.mono, fontSize:11, letterSpacing:".06em",
       textTransform:"uppercase", padding:"4px 10px", borderRadius:T.radius.sm,
       border:`1px solid ${accent ? C.accent+"44" : C.borderHigh}`,
       color:accent ? C.accentSoft : C.textMuted,
@@ -680,7 +682,7 @@ function ProjectModal({ project, onClose, C }) {
 
           <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start" }}>
             <div>
-              <div style={{ fontFamily:T.font.mono, fontSize:10, color:`rgba(${color},1)`,
+              <div style={{ fontFamily:T.font.mono, fontSize:11, color:`rgba(${color},1)`,
                 letterSpacing:".14em", textTransform:"uppercase", marginBottom:10, opacity:.75 }}>
                 // {project.num}
               </div>
@@ -701,7 +703,7 @@ function ProjectModal({ project, onClose, C }) {
               onMouseLeave={e=>{e.currentTarget.style.color=C.textMuted;e.currentTarget.style.borderColor=C.border;e.currentTarget.style.background="none"}}>
                 ✕
               </button>
-              <span style={{ fontFamily:T.font.mono, fontSize:9.5, letterSpacing:".08em",
+              <span style={{ fontFamily:T.font.mono, fontSize:11, letterSpacing:".08em",
                 textTransform:"uppercase", padding:"3px 9px", borderRadius:T.radius.sm,
                 color:done?C.success:C.warn,
                 border:`1px solid ${done?C.success+"44":C.warn+"44"}`,
@@ -719,7 +721,7 @@ function ProjectModal({ project, onClose, C }) {
 
         <div style={{ padding:"18px 20px", borderRadius:T.radius.md,
           background:C.bg, border:`1px solid ${C.border}`, marginBottom:22 }}>
-          <div style={{ fontFamily:T.font.mono, fontSize:9.5, color:`rgba(${color},.8)`,
+          <div style={{ fontFamily:T.font.mono, fontSize:11, color:`rgba(${color},.8)`,
             letterSpacing:".14em", textTransform:"uppercase", marginBottom:10 }}>
             Détails techniques
           </div>
@@ -738,7 +740,7 @@ function ProjectModal({ project, onClose, C }) {
             display:"flex", alignItems:"flex-start", gap:12 }}>
             <span style={{ fontSize:16, flexShrink:0, marginTop:1 }}>⚠</span>
             <div>
-              <div style={{ fontFamily:T.font.mono, fontSize:9.5, color:C.warn,
+              <div style={{ fontFamily:T.font.mono, fontSize:11, color:C.warn,
                 letterSpacing:".14em", textTransform:"uppercase", marginBottom:8, fontWeight:700 }}>
                 Dépôt privé
               </div>
@@ -755,7 +757,7 @@ function ProjectModal({ project, onClose, C }) {
         {project.github && (
           <a href={project.github} target="_blank" rel="noreferrer"
             style={{ marginTop:18, display:"inline-flex", alignItems:"center", gap:7,
-              fontFamily:T.font.mono, fontSize:10.5, letterSpacing:".08em",
+              fontFamily:T.font.mono, fontSize:11, letterSpacing:".08em",
               textTransform:"uppercase", color:`rgba(${color},1)`, textDecoration:"none",
               border:`1px solid rgba(${color},.35)`, padding:"8px 16px",
               borderRadius:T.radius.sm, transition:"background .2s" }}
@@ -864,7 +866,7 @@ function Navbar() {
         <div style={{ padding:"20px 28px 18px", borderBottom:`1px solid ${C.border}`,
           display:"flex", alignItems:"center", justifyContent:"space-between", flexShrink:0 }}>
           <div>
-            <div style={{ fontFamily:T.font.mono, fontSize:10, letterSpacing:".16em",
+            <div style={{ fontFamily:T.font.mono, fontSize:11, letterSpacing:".16em",
               textTransform:"uppercase", color:C.accent, marginBottom:4 }}>Navigation</div>
             <div style={{ fontFamily:T.font.mono, fontSize:13,
               color:C.text, letterSpacing:".04em" }}>
@@ -902,10 +904,10 @@ function Navbar() {
                     cursor:"pointer", textAlign:"left", transition:"background .2s,border-color .2s" }}
                   onMouseEnter={e => { if (!isAct) e.currentTarget.style.background="#00000006"; }}
                   onMouseLeave={e => { if (!isAct) e.currentTarget.style.background="none"; }}>
-                  <span style={{ fontFamily:T.font.mono, fontSize:10,
+                  <span style={{ fontFamily:T.font.mono, fontSize:11,
                     color:isAct?C.accent:C.textDim, letterSpacing:".06em", flexShrink:0 }}>{item.num}</span>
-                  <span style={{ fontSize:14, color:isAct?C.accent:C.textMuted, flexShrink:0 }}>{item.icon}</span>
-                  <span style={{ fontFamily:T.font.display, fontSize:15, fontWeight:600,
+                  <span style={{ fontSize:12, color:isAct?C.accent:C.textMuted, flexShrink:0 }}>{item.icon}</span>
+                  <span style={{ fontFamily:T.font.display, fontSize:16, fontWeight:600,
                     color:isAct?C.textStrong:C.text, flex:1, letterSpacing:"-.01em" }}>{item.label}</span>
                   {hasSub && <span style={{ color:subOp?C.accent:C.textDim }}><Chevron open={subOp} /></span>}
                 </button>
@@ -934,9 +936,9 @@ function Navbar() {
         {/* Footer */}
         <div style={{ padding:"16px 28px", borderTop:`1px solid ${C.border}`, flexShrink:0,
           display:"flex", alignItems:"center", justifyContent:"space-between" }}>
-          <span style={{ fontFamily:T.font.mono, fontSize:10, color:C.textDim,
+          <span style={{ fontFamily:T.font.mono, fontSize:11, color:C.textDim,
             letterSpacing:".08em" }}>anthony@portfolio</span>
-          <span style={{ fontFamily:T.font.mono, fontSize:10, color:C.textDim,
+          <span style={{ fontFamily:T.font.mono, fontSize:11, color:C.textDim,
             letterSpacing:".06em" }}>v2025</span>
         </div>
       </div>
@@ -1029,9 +1031,9 @@ function Hero() {
           {/* eyebrow */}
           <div style={{ ...tr(.05), display:"flex", alignItems:"center", gap:12, marginBottom:36 }}>
             <span style={{ width:32, height:1, background:C.accent, flexShrink:0 }} />
-            <span style={{ fontFamily:T.font.mono, fontSize:10.5, letterSpacing:".2em",
+            <span style={{ fontFamily:T.font.mono, fontSize:11, letterSpacing:".2em",
               textTransform:"uppercase", color:C.accent, opacity:.9 }}>
-              Cybersécurité & Réseaux
+              Systèmes, Réseaux & Cybersécurité
             </span>
           </div>
 
@@ -1048,9 +1050,11 @@ function Hero() {
 
           {/* single clean line — replaces paragraph */}
           <p style={{ ...tr(.22), fontSize:15, color:C.textMuted, lineHeight:1.8,
-            marginBottom:52, maxWidth:420 }}>
-            Étudiant en BTS SIO SISR, en alternance dans la cybersécurité.
-            Je construis des outils réseau et des stacks IA depuis chez moi.
+            marginBottom:52, maxWidth:520 }}>
+            Étudiant en BTS SIO SISR et alternant chez AMJ Groupe, je développe mes compétences
+            en administration des systèmes, réseaux et sécurité informatique.
+            <br />
+            Mon objectif : poursuivre en alternance jusqu'au bac+5 et me spécialiser en cybersécurité offensive.
           </p>
 
           {/* 2 CTAs only — clean, no third button cluttering */}
@@ -1064,20 +1068,33 @@ function Hero() {
                 transition:"background .2s, box-shadow .2s" }}
               onMouseEnter={e => { e.target.style.background=C.accentSoft; e.target.style.boxShadow=T.shadow.glow; }}
               onMouseLeave={e => { e.target.style.background=C.accent; e.target.style.boxShadow="none"; }}>
-              Mes projets
+              Voir mes projets
             </button>
-            <a href="#" onClick={e => { e.preventDefault(); alert("CV bientôt disponible !"); }}
+            <a href="assets/cv-anthony-cernon.pdf" download="CV-Anthony-Cernon.pdf"
               style={{ display:"inline-flex", alignItems:"center", gap:8,
                 fontFamily:T.font.mono, fontSize:11, letterSpacing:".1em",
-                textTransform:"uppercase", color:C.textMuted, textDecoration:"none",
-                cursor:"pointer", transition:"color .2s",
-                borderBottom:`1px solid ${C.borderHigh}`, paddingBottom:2 }}
-              onMouseEnter={e => { e.currentTarget.style.color=C.accent; e.currentTarget.style.borderBottomColor=C.accent; }}
-              onMouseLeave={e => { e.currentTarget.style.color=C.textMuted; e.currentTarget.style.borderBottomColor=C.borderHigh; }}>
+                textTransform:"uppercase", color:C.text, textDecoration:"none",
+                cursor:"pointer", padding:"13px 24px", borderRadius:T.radius.sm,
+                border:`1px solid ${C.borderHigh}`, background:"transparent",
+                transition:"color .2s, border-color .2s, background .2s, box-shadow .2s" }}
+              onMouseEnter={e => { const s=e.currentTarget.style; s.color=C.accent; s.borderColor=C.accent; s.background=C.accentGlow; s.boxShadow=T.shadow.glow; }}
+              onMouseLeave={e => { const s=e.currentTarget.style; s.color=C.text; s.borderColor=C.borderHigh; s.background="transparent"; s.boxShadow="none"; }}>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
               </svg>
               Télécharger le CV
+            </a>
+            <a href="https://github.com/spp4tme" target="_blank" rel="noopener noreferrer"
+              style={{ display:"inline-flex", alignItems:"center", gap:8,
+                fontFamily:T.font.mono, fontSize:11, letterSpacing:".1em",
+                textTransform:"uppercase", color:C.text, textDecoration:"none",
+                cursor:"pointer", padding:"13px 24px", borderRadius:T.radius.sm,
+                border:`1px solid ${C.borderHigh}`, background:"transparent",
+                transition:"color .2s, border-color .2s, background .2s, box-shadow .2s" }}
+              onMouseEnter={e => { const s=e.currentTarget.style; s.color=C.accent; s.borderColor=C.accent; s.background=C.accentGlow; s.boxShadow=T.shadow.glow; }}
+              onMouseLeave={e => { const s=e.currentTarget.style; s.color=C.text; s.borderColor=C.borderHigh; s.background="transparent"; s.boxShadow="none"; }}>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+              GitHub
             </a>
           </div>
 
@@ -1145,11 +1162,11 @@ function OrgCard({ org }) {
             <div>
               <div style={{ fontFamily:T.font.display, fontSize:15, fontWeight:600,
                 color:hov?C.textStrong:C.text, transition:"color .2s" }}>{org.title}</div>
-              <div style={{ fontFamily:T.font.mono, fontSize:10, color:C.accent,
+              <div style={{ fontFamily:T.font.mono, fontSize:11, color:C.accent,
                 letterSpacing:".08em", textTransform:"uppercase", marginTop:2 }}>{org.org}</div>
             </div>
           </div>
-          <span style={{ fontFamily:T.font.mono, fontSize:10, color:C.textDim,
+          <span style={{ fontFamily:T.font.mono, fontSize:11, color:C.textDim,
             border:`1px solid ${C.border}`, padding:"3px 8px", borderRadius:T.radius.sm,
             flexShrink:0 }}>{org.year}</span>
         </div>
@@ -1333,7 +1350,7 @@ function TimelineCard({ item, align, C }) {
 
       {/* Year */}
       <div style={{
-        fontFamily:T.font.mono, fontSize:10.5, letterSpacing:".12em",
+        fontFamily:T.font.mono, fontSize:11, letterSpacing:".12em",
         textTransform:"uppercase",
         color: item.done ? C.accent : C.textDim,
         marginBottom:6, opacity:.8,
@@ -1349,7 +1366,7 @@ function TimelineCard({ item, align, C }) {
 
       {/* Sub */}
       <div style={{
-        fontFamily:T.font.mono, fontSize:10, letterSpacing:".07em",
+        fontFamily:T.font.mono, fontSize:11, letterSpacing:".07em",
         textTransform:"uppercase",
         color: item.done ? C.accentSoft : C.textDim,
         marginBottom:10, opacity:.8,
@@ -1376,7 +1393,7 @@ function EditorialStats() {
 
   const LINES = [
     { n:"01", text:"2ème année de BTS SIO option SISR — IPSSI Paris" },
-    { n:"02", text:"7 projets et ateliers : développement, sécurité, réseau" },
+    { n:"02", text:"8 projets et ateliers : développement, sécurité, réseau" },
     { n:"03", text:"Certification SecNumAcadémie — ANSSI" },
     { n:"04", text:"En alternance chez AMJ Groupe depuis novembre 2025" },
   ];
@@ -1410,7 +1427,7 @@ function EditorialStats() {
                         transform .55s ${i*.12}s cubic-bezier(.22,.68,0,1.2)`,
           }}>
             <span style={{
-              fontFamily:T.font.mono, fontSize:9, color:C.accent,
+              fontFamily:T.font.mono, fontSize:11, color:C.accent,
               letterSpacing:".1em", flexShrink:0, opacity:.6,
             }}>{l.n}</span>
             <span style={{
@@ -1444,12 +1461,22 @@ function About() {
           BTS SIO SISR,<br />IPSSI Paris.
         </h2>
         <p style={{ color:C.textMuted, marginBottom:16, fontSize:14.5, lineHeight:1.85 }}>
-          En alternance chez AMJ Groupe depuis novembre 2025.
-          J'apprends l'administration réseau et la sécurité des infrastructures en cours,
-          et je construis des projets perso à côté — un scanner réseau en Python, un gestionnaire de pare-feu en Bash, une stack IA self-hosted, un outil de provisionnement de VM en PowerShell.
+          Je suis en deuxième année de BTS SIO SISR à l'IPSSI Paris et en alternance chez AMJ Groupe depuis novembre 2025.
         </p>
-        <p style={{ color:C.textMuted, fontSize:14.5, lineHeight:1.85 }}>
-          Pas encore expert, mais je travaille dessus tous les jours.
+        <p style={{ color:C.textMuted, marginBottom:16, fontSize:14.5, lineHeight:1.85 }}>
+          J'aime comprendre comment fonctionnent les systèmes et les réseaux, mais aussi chercher comment les sécuriser.
+          En parallèle de mes cours et de mon alternance, je développe mes propres projets : un scanner réseau en Python,
+          un gestionnaire de pare-feu en Bash, une infrastructure IA auto-hébergée ou encore un outil d'automatisation
+          de machines virtuelles en PowerShell.
+        </p>
+        <p style={{ color:C.textMuted, marginBottom:16, fontSize:14.5, lineHeight:1.85 }}>
+          Mon projet le plus abouti est Corvus : un bastion SSH auto-hébergé, accessible depuis le navigateur du téléphone
+          via Tailscale. Il réunit terminal, fichiers, supervision et défense (comptes avec TOTP et passkeys, journal d'audit,
+          agent en Rust, audit de posture), sans cloud, sans télémétrie et sans IA.
+        </p>
+        <p style={{ color:C.textMuted, marginBottom:16, fontSize:14.5, lineHeight:1.85 }}>
+          Ces projets me permettent d'expérimenter, de rencontrer des problèmes concrets et surtout d'apprendre à les résoudre.
+          Mon objectif est de poursuivre mes études en cybersécurité, avec une spécialisation en sécurité offensive.
         </p>
       </div>
 
@@ -1600,11 +1627,11 @@ function CertCard({ cert }) {
             <div>
               <div style={{ fontFamily:T.font.display, fontSize:15, fontWeight:600,
                 color:hov?C.textStrong:C.text, transition:"color .2s" }}>{cert.title}</div>
-              <div style={{ fontFamily:T.font.mono, fontSize:10, color:C.accent,
+              <div style={{ fontFamily:T.font.mono, fontSize:11, color:C.accent,
                 letterSpacing:".08em", textTransform:"uppercase", marginTop:2 }}>{cert.org}</div>
             </div>
           </div>
-          <span style={{ fontFamily:T.font.mono, fontSize:10, color:C.textDim,
+          <span style={{ fontFamily:T.font.mono, fontSize:11, color:C.textDim,
             border:`1px solid ${C.border}`, padding:"3px 8px", borderRadius:T.radius.sm,
             flexShrink:0 }}>{cert.year}</span>
         </div>
@@ -1749,7 +1776,7 @@ function Lab() {
         {/* Machine principale */}
         <div className="card-hover term-card" style={{ padding:"22px 24px" }}>
           <div className="term-card-accent" />
-          <div style={{ fontFamily:T.font.mono, fontSize:10, color:C.accent,
+          <div style={{ fontFamily:T.font.mono, fontSize:11, color:C.accent,
             letterSpacing:".14em", textTransform:"uppercase", marginBottom:18 }}>// machine principale</div>
           {SPECS.map((s,i) => (
             <div key={s.label} style={{ display:"flex", justifyContent:"space-between",
@@ -1765,7 +1792,7 @@ function Lab() {
 
         {/* VMs actives */}
         <div style={{ display:"flex", flexDirection:"column", gap:12 }}>
-          <div style={{ fontFamily:T.font.mono, fontSize:10, color:C.accent,
+          <div style={{ fontFamily:T.font.mono, fontSize:11, color:C.accent,
             letterSpacing:".14em", textTransform:"uppercase", marginBottom:4 }}>// machines virtuelles</div>
           {VMS.map(vm => (
             <div key={vm.name} className="card-hover" style={{
@@ -1790,7 +1817,7 @@ function Lab() {
         <div style={{ display:"flex", flexDirection:"column", gap:14 }}>
           <div className="term-card" style={{ padding:"22px 24px" }}>
             <div className="term-card-accent" />
-            <div style={{ fontFamily:T.font.mono, fontSize:10, color:C.accent,
+            <div style={{ fontFamily:T.font.mono, fontSize:11, color:C.accent,
               letterSpacing:".14em", textTransform:"uppercase", marginBottom:16 }}>// stack logicielle</div>
             <div style={{ display:"flex", flexWrap:"wrap", gap:7 }}>
               {STACK.map(s => <Tag key={s}>{s}</Tag>)}
@@ -1828,7 +1855,7 @@ function LiveDot() {
   return (
     <span style={{ display:"inline-flex", alignItems:"center", gap:6 }}>
       <span className="live-dot" />
-      <span style={{ fontFamily:T.font.mono, fontSize:10, letterSpacing:".1em",
+      <span style={{ fontFamily:T.font.mono, fontSize:11, letterSpacing:".1em",
         textTransform:"uppercase", color:"rgb(40,200,120)", opacity:.85 }}>live</span>
     </span>
   );
@@ -1878,7 +1905,7 @@ function CVEFeed() {
           <span style={{ fontFamily:T.font.display, fontWeight:600, fontSize:14, color:C.textStrong }}>CVE Critiques — NVD</span>
         </div>
         <button onClick={load} style={{ background:"none", border:`1px solid ${C.border}`, borderRadius:6,
-          padding:"4px 10px", color:C.textMuted, fontFamily:T.font.mono, fontSize:10, cursor:"pointer", letterSpacing:".08em" }}>
+          padding:"4px 10px", color:C.textMuted, fontFamily:T.font.mono, fontSize:11, cursor:"pointer", letterSpacing:".08em" }}>
           ↻
         </button>
       </div>
@@ -1912,7 +1939,7 @@ function CVEFeed() {
           );
         })}
         {lastUp && (
-          <div style={{ marginTop:8, fontFamily:T.font.mono, fontSize:10, color:C.textMuted, opacity:.55 }}>
+          <div style={{ marginTop:8, fontFamily:T.font.mono, fontSize:11, color:C.textMuted, opacity:.55 }}>
             Mis à jour : {lastUp.toLocaleTimeString("fr-FR")}
           </div>
         )}
@@ -1986,7 +2013,7 @@ function CERTFeed() {
           <span style={{ fontFamily:T.font.display, fontWeight:600, fontSize:14, color:C.textStrong }}>Alertes CERT-FR — ANSSI</span>
         </div>
         <button onClick={load} style={{ background:"none", border:`1px solid ${C.border}`, borderRadius:6,
-          padding:"4px 10px", color:C.textMuted, fontFamily:T.font.mono, fontSize:10, cursor:"pointer", letterSpacing:".08em" }}>
+          padding:"4px 10px", color:C.textMuted, fontFamily:T.font.mono, fontSize:11, cursor:"pointer", letterSpacing:".08em" }}>
           ↻
         </button>
       </div>
@@ -2005,7 +2032,7 @@ function CERTFeed() {
           return (
             <div key={item.guid || i} style={{ borderBottom: i < items.length - 1 ? `1px solid ${C.border}` : "none",
               padding:"11px 0", display:"flex", gap:10, alignItems:"flex-start" }}>
-              <span style={{ flexShrink:0, fontFamily:T.font.mono, fontSize:9.5, fontWeight:700,
+              <span style={{ flexShrink:0, fontFamily:T.font.mono, fontSize:11, fontWeight:700,
                 color:`rgb(${type.color})`, background:`rgba(${type.color},.12)`,
                 borderRadius:4, padding:"2px 6px", marginTop:2, letterSpacing:".06em" }}>{type.label}</span>
               <div style={{ flex:1, minWidth:0 }}>
@@ -2016,13 +2043,13 @@ function CERTFeed() {
                   onMouseLeave={e => e.target.style.color = C.text}>
                   {item.title}
                 </a>
-                {date && <span style={{ fontFamily:T.font.mono, fontSize:10, color:C.textMuted, opacity:.55 }}>{date}</span>}
+                {date && <span style={{ fontFamily:T.font.mono, fontSize:11, color:C.textMuted, opacity:.55 }}>{date}</span>}
               </div>
             </div>
           );
         })}
         {lastUp && (
-          <div style={{ marginTop:8, fontFamily:T.font.mono, fontSize:10, color:C.textMuted, opacity:.55 }}>
+          <div style={{ marginTop:8, fontFamily:T.font.mono, fontSize:11, color:C.textMuted, opacity:.55 }}>
             Mis à jour : {lastUp.toLocaleTimeString("fr-FR")}
           </div>
         )}
@@ -2064,7 +2091,7 @@ function Veille() {
         <CERTFeed />
       </div>
       <div style={{ borderTop:`1px solid ${C.border}`, paddingTop:32 }}>
-        <div style={{ fontFamily:T.font.mono, fontSize:10, letterSpacing:".14em", textTransform:"uppercase",
+        <div style={{ fontFamily:T.font.mono, fontSize:11, letterSpacing:".14em", textTransform:"uppercase",
           color:C.textMuted, marginBottom:18, opacity:.7 }}>Sources suivies</div>
         <div style={{ display:"flex", flexWrap:"wrap", gap:10 }}>
           {sources.map(s => (
@@ -2075,7 +2102,7 @@ function Veille() {
               onMouseEnter={e => { e.currentTarget.style.borderColor = C.borderHigh; }}
               onMouseLeave={e => { e.currentTarget.style.borderColor = C.border; }}>
               <span style={{ fontFamily:T.font.display, fontSize:13, color:C.text, fontWeight:500 }}>{s.name}</span>
-              <span style={{ fontFamily:T.font.mono, fontSize:10.5, color:C.textMuted }}>{s.desc}</span>
+              <span style={{ fontFamily:T.font.mono, fontSize:11, color:C.textMuted }}>{s.desc}</span>
             </a>
           ))}
         </div>
@@ -2471,7 +2498,7 @@ function CRTIntro({ onDone }) {
             {/* Bezel labels */}
             <div style={{
               position:"absolute", bottom:18, left:"50%", transform:"translateX(-50%)",
-              fontFamily:"'JetBrains Mono',monospace", fontSize:9,
+              fontFamily:"'JetBrains Mono',monospace", fontSize:11,
               letterSpacing:".2em", textTransform:"uppercase",
               color:"#2a2e3a", userSelect:"none",
             }}>CERNON · SYS-1</div>
@@ -2498,7 +2525,7 @@ function CRTIntro({ onDone }) {
         {!zooming && (
           <button onClick={skip} style={{
             position:"absolute", bottom:32, right:40,
-            fontFamily:"'JetBrains Mono',monospace", fontSize:10,
+            fontFamily:"'JetBrains Mono',monospace", fontSize:11,
             letterSpacing:".12em", textTransform:"uppercase",
             color:"#3a4258", background:"none", border:"none", cursor:"pointer",
             transition:"color .2s", pointerEvents:"all",
